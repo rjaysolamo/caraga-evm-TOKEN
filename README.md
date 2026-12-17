@@ -17,42 +17,60 @@ A beginner-friendly EVM workshop dApp for deploying ERC-20 tokens and ERC-721 NF
 - Solidity 0.8.28
 - OpenZeppelin Contracts 5
 - Foundry (Forge, Cast, and Anvil) and ethers 6
+- Node.js 20 or newer and npm
 - Vite and TypeScript
 - OKX Wallet injected EIP-1193 provider
 
 ## Requirements
 
-- Node.js 20 or newer
-- npm
+- Node.js 20 or newer (includes npm)
+- Foundry
 - VS Code
 - OKX Wallet browser extension
 - Sepolia test ETH
 
+## Install Node.js and npm
+
+1. Download and install **Node.js 20 or newer** from the [official Node.js website](https://nodejs.org/en/download). The Node.js installer includes npm.
+2. Open a terminal and verify that both are installed:
+
+   ```bash
+   node --version
+   npm --version
+   ```
+
+   Make sure Node.js reports version 20 or newer.
+
 ## Setup
 
-1. Clone the repository and install dependencies:
+1. Clone the repository and enter the project directory:
 
    ```bash
    git clone https://github.com/rjaysolamo/caraga-evm-TOKEN.git
    cd caraga-evm-TOKEN
+   ```
+
+2. Install the project dependencies:
+
+   ```bash
    npm install
    ```
 
-2. Compile the smart contracts and generate browser ABI/bytecode files:
+3. Compile the smart contracts and generate browser ABI/bytecode files:
 
    ```bash
    npm run compile
    ```
 
-3. Start the dApp:
+4. Start the dApp:
 
    ```bash
    npm run dev
    ```
 
-4. Open the local URL printed by Vite, connect OKX Wallet, and select **Ethereum Sepolia**.
-5. Get Sepolia test ETH from a reputable Sepolia faucet. Test ETH has no real monetary value.
-6. Deploy a token or NFT collection, approve the transaction in OKX Wallet, and wait for confirmation.
+5. Open the local URL printed by Vite, connect OKX Wallet, and select **Ethereum Sepolia**.
+6. Get Sepolia test ETH from a reputable Sepolia faucet. Test ETH has no real monetary value.
+7. Deploy a token or NFT collection, approve the transaction in OKX Wallet, and wait for confirmation.
 
 ## Ethereum Sepolia network details
 
@@ -109,8 +127,8 @@ Each participant deploys their own contracts from the dApp. The deployment trans
 3. Enter the initial whole-number supply (for example, `1000000`).
 4. Optionally paste a public token image URI (`ipfs://...` or `https://...`) into **Token image URI**. The dApp previews and checks that the image can load before deployment.
 5. Click **Deploy ERC-20**.
-5. Review the deployment in OKX Wallet and confirm it.
-6. Wait for the confirmation message. Copy the contract address shown by the dApp and open its Sepolia Etherscan link.
+6. Review the deployment in OKX Wallet and confirm it.
+7. Wait for the confirmation message. Copy the contract address shown by the dApp and open its Sepolia Etherscan link.
 
 The initial supply is minted to the wallet that deployed the contract. The supply is fixed; this workshop token does not include an additional mint function. The optional logo URI is stored only in this browser's local storage and shown in the dApp; it is not written into the ERC-20 contract or automatically registered with wallets or token lists. Upload the image to a public IPFS pinning service first, then paste its image URI. Clearing browser storage or using another device will remove the locally saved logo association.
 
