@@ -16,7 +16,7 @@ A beginner-friendly EVM workshop dApp for deploying ERC-20 tokens and ERC-721 NF
 
 - Solidity 0.8.28
 - OpenZeppelin Contracts 5
-- Hardhat 2 and ethers 6
+- Foundry (Forge, Cast, and Anvil) and ethers 6
 - Vite and TypeScript
 - OKX Wallet injected EIP-1193 provider
 
@@ -38,7 +38,7 @@ A beginner-friendly EVM workshop dApp for deploying ERC-20 tokens and ERC-721 NF
    npm install
    ```
 
-2. Compile the smart contracts:
+2. Compile the smart contracts and generate browser ABI/bytecode files:
 
    ```bash
    npm run compile
@@ -165,14 +165,14 @@ Keep your image publicly accessible and pinned. Never paste a Pinata API key, wa
 
 ## Optional: deploy contracts from the terminal
 
-The dApp deploys contracts directly from the connected OKX Wallet. Hardhat deployment is also available for instructors.
+The dApp deploys contracts directly from the connected OKX Wallet. Foundry deployment scripts are also available for instructors.
 
 1. Copy `.env.example` to `.env`.
 2. Set `SEPOLIA_RPC_URL` to an RPC endpoint and `DEPLOYER_PRIVATE_KEY` to a dedicated test wallet key.
 3. Keep `.env` private. Never use a wallet holding real assets.
 
 ```bash
-npm run deploy:sepolia
+forge script script/Deploy.s.sol:Deploy --rpc-url sepolia --broadcast
 ```
 
 ## Security notes

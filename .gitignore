@@ -2,9 +2,9 @@ node_modules/
 .env
 .env.*
 !.env.example
-artifacts/
+out/
 cache/
-typechain-types/
+lib/
 dist/
 coverage/
 .DS_Store

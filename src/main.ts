@@ -1,6 +1,6 @@
 import { BrowserProvider, Contract, ContractFactory, isAddress, type InterfaceAbi } from "ethers";
-import tokenArtifact from "../artifacts/contracts/WorkshopToken.sol/WorkshopToken.json";
-import nftArtifact from "../artifacts/contracts/WorkshopNFT.sol/WorkshopNFT.json";
+import tokenArtifact from "./generated/WorkshopToken.json";
+import nftArtifact from "./generated/WorkshopNFT.json";
 import "./style.css";
 
 declare global {

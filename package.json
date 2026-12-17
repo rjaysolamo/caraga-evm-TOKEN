@@ -4,17 +4,15 @@
   "private": true,
   "description": "A workshop dApp for deploying ERC-20 tokens and ERC-721 NFTs to Ethereum Sepolia.",
   "scripts": {
-    "compile": "hardhat compile",
+    "compile": "forge build && node scripts/export-foundry-artifacts.mjs",
     "typecheck": "tsc --noEmit",
-    "dev": "hardhat compile && vite",
+    "dev": "npm run compile && vite",
     "build": "npm run compile && npm run typecheck && vite build",
-    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
-    "deploy:nft:sepolia": "hardhat run scripts/deploy-nft.js --network sepolia"
+    "deploy:sepolia": "forge script script/Deploy.s.sol:Deploy --rpc-url sepolia --broadcast",
+    "deploy:nft:sepolia": "forge script script/DeployNFT.s.sol:DeployNFT --rpc-url sepolia --broadcast"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-ethers": "^3.0.8",
     "@types/node": "^22.10.2",
-    "hardhat": "^2.26.3",
     "typescript": "~5.7.2",
     "vite": "^6.0.5"
   },
